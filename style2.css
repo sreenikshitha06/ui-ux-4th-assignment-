@@ -1,0 +1,172 @@
+/* ================= Advanced Styles for Event Website ================= */
+
+/* ----- Reset & Base Styles ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body {
+  background: linear-gradient(135deg, #1d1d42, #3b2d78, #6c4ed3);
+  color: #fff;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ----- Navbar with Flexbox ----- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 50px;
+  background: rgba(0, 0, 0, 0.75);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+.navbar nav a {
+  text-decoration: none;
+  color: #fff;
+  margin: 0 12px;
+  font-weight: 500;
+  position: relative;
+}
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #ff6b6b;
+  left: 0;
+  bottom: -4px;
+  transition: 0.3s;
+}
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+/* ----- Hero Section with Flexbox Centering ----- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+.hero h1::first-letter {
+  font-size: 90px;
+  color: #ff6b6b;
+}
+
+/* ----- Video Section on Homepage ----- */
+.video-section {
+  margin: 60px auto;
+  text-align: center;
+}
+.video-section h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+.video-section video {
+  width: 80%;
+  max-width: 800px;
+  border-radius: 15px;
+  border: 4px solid #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* ----- Responsive Gallery with CSS Grid ----- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 40px auto;
+  padding: 20px;
+}
+.gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid #fff;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.gallery img:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+/* ----- Schedule Page Audio Styling ----- */
+.audio-section {
+  margin: 50px auto;
+  text-align: center;
+}
+.audio-section h2 {
+  margin-bottom: 15px;
+  font-size: 26px;
+}
+.audio-section audio {
+  width: 60%;
+  outline: none;
+  border-radius: 30px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+/* ----- Buttons with Attribute Selectors ----- */
+button[type="submit"] {
+  background: #ff6b6b;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button[type="submit"]:hover {
+  background: #f96dfe;
+  transform: translateY(-2px);
+}
+
+/* ----- Box Model Enhancements ----- */
+.container {
+  margin: 40px auto;
+  padding: 25px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ----- Footer with Flexbox ----- */
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.8);
+}
+footer p::before {
+  content: "© ";
+  color: #ff6b6b;
+}
+
+/* ----- Responsive Design ----- */
+@media (max-width: 1024px) {
+  .navbar {
+    flex-direction: column;
+  }
+  .video-section video,
+  .audio-section audio {
+    width: 90%;
+  }
+}
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 40px;
+  }
+  .gallery img {
+    height: 160px;
+  }
+}
